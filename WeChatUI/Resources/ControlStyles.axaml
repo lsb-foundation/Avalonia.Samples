@@ -1,0 +1,35 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <!-- Add Controls for Previewer Here -->
+    </Border>
+  </Design.PreviewWith>
+	
+	<Style Selector="TextBox.search">
+		<Setter Property="CaretBrush" Value="{StaticResource WechatColor}"/>
+		<Setter Property="Background" Value="{StaticResource SearchBoxBackground}"/>
+		<Setter Property="SelectionBrush" Value="{StaticResource TextSelectionColor}"/>
+		<Setter Property="BorderThickness" Value="2"/>
+		<Setter Property="BorderBrush" Value="Transparent"/>
+		<Setter Property="CornerRadius" Value="5"/>
+		<!--<Setter Property="InnerLeftContent">
+			<PathIcon Margin="5" Data="{StaticResource icon_search}"/>
+		</Setter>-->
+
+		<Style Selector="^:pointerover">
+			<Style Selector="^ /template/ Border#PART_BorderElement">
+				<!--<Setter Property="Background" Value="{StaticResource SearchBoxBackground}"/>-->
+				<Setter Property="BorderBrush" Value="Transparent"/>
+			</Style>
+		</Style>
+
+		<Style Selector="^:focus">
+			<!--<Setter Property="Background" Value="White"/>-->
+			<Style Selector="^ /template/ Border#PART_BorderElement">
+				<Setter Property="BorderBrush" Value="{StaticResource WechatColor}"/>
+			</Style>
+		</Style>
+	</Style>
+	
+</Styles>

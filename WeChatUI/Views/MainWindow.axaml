@@ -1,0 +1,126 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WeChatUI.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:local="using:WeChatUI"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WeChatUI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="WeChatUI"
+		ExtendClientAreaToDecorationsHint="True"
+		ExtendClientAreaTitleBarHeightHint="32"
+		Width="800" Height="600"
+		PointerPressed="Window_PointerPressed">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+	<Grid ColumnDefinitions="Auto,Auto,*">
+		<ExperimentalAcrylicBorder IsHitTestVisible="False">
+			<ExperimentalAcrylicBorder.Material>
+				<ExperimentalAcrylicMaterial
+					BackgroundSource="Digger"
+					TintColor="Black"
+					TintOpacity="1"
+					MaterialOpacity="0.6" />
+			</ExperimentalAcrylicBorder.Material>
+		</ExperimentalAcrylicBorder>
+
+		<Border BorderBrush="{StaticResource PrimaryBorderColor}"
+				BorderThickness="0,0,1,0">
+			<ListBox SelectedIndex="0">
+				<ListBox.ItemContainerTheme>
+					<ControlTheme TargetType="ListBoxItem">
+						<Setter Property="Template">
+							<ControlTemplate>
+								<Border Margin="10" CornerRadius="5"
+										Height="42" Width="42"
+										HorizontalAlignment="Center"
+										Background="{TemplateBinding Background}">
+									<PathIcon HorizontalAlignment="Center"
+											  VerticalAlignment="Center"
+											  Foreground="{TemplateBinding Foreground}"
+											  Data="{TemplateBinding Tag}"/>
+								</Border>
+							</ControlTemplate>
+						</Setter>
+					</ControlTheme>
+				</ListBox.ItemContainerTheme>
+				
+				<ListBoxItem ToolTip.Tip="微信" Tag="{StaticResource icon_wechat}"/>
+				<ListBoxItem ToolTip.Tip="通讯录" Tag="{StaticResource icon_contact}"/>
+				<ListBoxItem ToolTip.Tip="收藏" Tag="{StaticResource icon_favorite}"/>
+				<ListBoxItem ToolTip.Tip="朋友圈" Tag="{StaticResource icon_feed}"/>
+
+				<ListBox.Styles>
+					<Style Selector="ListBoxItem">
+						<Setter Property="Foreground" Value="Gray"/>
+					</Style>
+					<Style Selector="ListBoxItem:pointerover">
+						<Setter Property="Background" Value="{StaticResource PrimaryBorderColor}"/>
+					</Style>
+					<Style Selector="ListBoxItem:selected">
+						<Setter Property="Foreground" Value="{StaticResource WechatColor}"/>
+					</Style>
+				</ListBox.Styles>
+			</ListBox>
+		</Border>
+
+		<Border Grid.Column="1" 
+				BorderBrush="#d5d5d5"
+				BorderThickness="0,0,1,0"
+				Background="{StaticResource ListBgColor}"
+				MinWidth="240"
+				Width="240">
+			<DockPanel>
+				<Grid DockPanel.Dock="Top"
+					  ColumnDefinitions="*,Auto"
+					  Margin="10">
+					<TextBox Classes="search"
+							 Height="30"
+							 ClipToBounds="True"
+							 Watermark="搜索">
+						<TextBox.InnerLeftContent>
+							<PathIcon Margin="5,5,0,5"
+									  Data="{StaticResource icon_search}"
+									  Foreground="#aaaaaa"
+									  Width="12" Height="12"/>
+						</TextBox.InnerLeftContent>
+					</TextBox>
+					
+					<Button Grid.Column="1"
+							Margin="8,0,0,0"
+							Background="{StaticResource SearchBoxBackground}"
+							Height="30" Width="30">
+						<PathIcon Width="10" Height="10"
+								  HorizontalAlignment="Center"
+								  VerticalAlignment="Center"
+								  Foreground="#aaaaaa"
+								  Data="{StaticResource icon_plus}"/>
+						<Button.Styles>
+							<Style Selector="Button:pointerover">
+								<Setter Property="Background" Value="#e4e4e4"/>
+							</Style>
+							<Style Selector="Button:pressed">
+								<Setter Property="Background" Value="#dedede"/>
+							</Style>
+						</Button.Styles>
+					</Button>
+				</Grid>
+
+				<local:ChatListPage DataContext="{Binding ChatListPageViewModel}"/>
+			</DockPanel>
+		</Border>
+		
+		<Panel Grid.Column="2">
+			<local:ChatPage DataContext="{Binding ChatPageViewModel}"/>
+		</Panel>
+
+	</Grid>
+
+</Window>

@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<Color x:Key="PrimaryBackgroundColor">#ededed</Color>
+	<Color x:Key="PrimaryBorderColor">#e1e1e1</Color>
+	<Color x:Key="WechatColor">#07b75b</Color>
+	<Color x:Key="SearchIconColor">#9e9e9e</Color>
+	<Color x:Key="SearchBoxBackground">#eaeaea</Color>
+	<Color x:Key="TextSelectionColor">#aeedca</Color>
+	<Color x:Key="ListBgColor">#f7f7f7</Color>
+	<Color x:Key="ChatViewMessageColor">#95ec69</Color>
+	
+</ResourceDictionary>

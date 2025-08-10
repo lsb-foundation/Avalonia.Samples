@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:local="using:WeChatUI"
+			 xmlns:model="using:WeChatUI.Models"
+			 xmlns:viewmodel="using:WeChatUI.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="WeChatUI.ChatPage"
+			 x:DataType="viewmodel:ChatPageViewModel"
+			 Background="{StaticResource PrimaryBackgroundColor}">
+
+	<UserControl.Resources>
+
+		<DataTemplate x:Key="MyMessageTemplate" DataType="model:Message">
+			<Grid Margin="10"
+				  HorizontalAlignment="Right"
+				  ColumnDefinitions="Auto,Auto,Auto">
+				<Border Grid.Column="0"
+						Background="{StaticResource ChatViewMessageColor}"
+						CornerRadius="5">
+					<SelectableTextBlock Text="{Binding Content}"
+										 SelectionBrush="{StaticResource TextSelectionColor}"
+										 Margin="5"
+										 VerticalAlignment="Center"/>
+				</Border>
+				<PathIcon Grid.Column="1"
+						  Margin="-8,0,0,0"
+						  Foreground="{StaticResource ChatViewMessageColor}"
+						  Data="{StaticResource icon_chat_bubble_right}"/>
+				<Border Grid.Column="2"
+						Margin="5,0,0,0"
+						CornerRadius="5"
+						ClipToBounds="True"
+						VerticalAlignment="Center">
+					<Image Width="36" Height="36"
+						   Stretch="Uniform"
+						   Source="/Assets/avatar.jpg"/>
+				</Border>
+			</Grid>
+		</DataTemplate>
+
+		<DataTemplate x:Key="OtherMessageTemplate" DataType="model:Message">
+			<Grid Margin="10"
+				  HorizontalAlignment="Left"
+				  ColumnDefinitions="Auto,Auto,Auto">
+				<Border Grid.Column="0"
+						CornerRadius="5"
+						VerticalAlignment="Center"
+						ClipToBounds="True">
+					<Image Width="36" Height="36"
+						   Stretch="Uniform"
+						   Source="{Binding $parent[local:ChatPage].DataContext.Chat.Avatar^}"/>
+				</Border>
+
+				<PathIcon Grid.Column="1"
+						  Margin="5,0,-8,0"
+						  Foreground="White"
+						  Data="{StaticResource icon_chat_bubble_left}"/>
+				<Border Grid.Column="2"
+						Background="White"
+						CornerRadius="5">
+					<SelectableTextBlock Text="{Binding Content}"
+										 SelectionBrush="{StaticResource TextSelectionColor}"
+										 Margin="5"
+										 VerticalAlignment="Center"/>
+				</Border>
+			</Grid>
+		</DataTemplate>
+		
+	</UserControl.Resources>
+
+	<UserControl.DataTemplates>
+		
+		<local:ChatTemplateSelector
+			MyMessageTemplate="{StaticResource MyMessageTemplate}"
+			OtherMessageTemplate="{StaticResource OtherMessageTemplate}"/>
+		
+	</UserControl.DataTemplates>
+
+	<Grid RowDefinitions="Auto,*,Auto">
+		<Panel>
+			<TextBlock Text="{Binding Chat.Name}"
+					   FontSize="18"
+					   Margin="20"
+					   HorizontalAlignment="Left"/>
+		</Panel>
+		
+		<Border Grid.Row="1"
+				BorderBrush="#d5d5d5"
+				BorderThickness="0,1,0,1">
+			<ScrollViewer DockPanel.Dock="Top">
+				<!--<ItemsControl ItemsSource="{Binding $parent[local:ChatPage].ChatMessages}"/>-->
+				<ItemsControl ItemsSource="{Binding ChatMessages}"/>
+			</ScrollViewer>
+		</Border>
+
+		<Grid Grid.Row="2"
+			  Height="120"
+			  RowDefinitions="*,Auto">
+			<TextBox Grid.Row="0"
+					 x:Name="input"
+					 HorizontalAlignment="Stretch"
+					 VerticalAlignment="Stretch"
+					 BorderBrush="Transparent"
+					 BorderThickness="0"
+					 Background="Transparent"
+					 AcceptsReturn="True"/>
+
+			<Button Grid.Row="1"
+					Classes="send"
+					Content="发送"
+					Width="60"
+					IsEnabled="{Binding ElementName=input, Path=Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+					Background="{StaticResource WechatColor}"
+					Foreground="White"
+					HorizontalAlignment="Right"
+					HorizontalContentAlignment="Center"
+					Margin="10"/>
+
+			<Grid.Styles>
+				<Style Selector="TextBox#input">
+					<Style Selector="^:pointerover /template/ Border#PART_BorderElement, ^:focus /template/ Border#PART_BorderElement">
+						<Setter Property="Background" Value="Transparent"/>
+						<Setter Property="BorderBrush" Value="Transparent"/>
+						<Setter Property="BorderThickness" Value="0"/>
+					</Style>
+				</Style>
+				<Style Selector="Button.send">
+					<Style Selector="^:disabled">
+						<Setter Property="Background" Value="#e1e1e1"/>
+						<Setter Property="Foreground" Value="#9d9d9d"/>
+					</Style>
+					<Style Selector="^:pointerover /template/ ContentPresenter">
+						<Setter Property="Background" Value="#06b75b"/>
+						<Setter Property="Foreground" Value="White"/>
+					</Style>
+					<Style Selector="^:pressed /template/ ContentPresenter">
+						<Setter Property="Background" Value="#06ae56"/>
+						<Setter Property="Foreground" Value="White"/>
+					</Style>
+				</Style>
+			</Grid.Styles>
+		</Grid>
+	</Grid>
+	
+</UserControl>

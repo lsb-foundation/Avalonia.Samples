@@ -1,0 +1,73 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:model="using:MineSweeper.Models"
+		xmlns:helper="using:MineSweeper.Helpers">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <!-- Add Controls for Previewer Here -->
+    </Border>
+  </Design.PreviewWith>
+
+	<Style Selector="Border#tile">
+		<Setter Property="Background" Value="#cccccc"/>
+		<Style Selector="^:pointerover">
+			<Setter Property="BorderBrush" Value="Gray"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="Background" Value="#e6e6e6"/>
+		</Style>
+	</Style>
+
+	<Style Selector="Border#tile.mark ContentControl#PART_Content">
+		<Setter Property="ContentTemplate">
+			<DataTemplate>
+				<Image Margin="4">
+					<DrawingImage Drawing="{StaticResource icon_flag}"/>
+				</Image>
+			</DataTemplate>
+		</Setter>
+	</Style>
+	
+	<Style Selector="Border#tile.question ContentControl#PART_Content">
+		<Setter Property="ContentTemplate">
+			<DataTemplate>
+				<Image Margin="4">
+					<DrawingImage Drawing="{StaticResource icon_question}"/>
+				</Image>
+			</DataTemplate>
+		</Setter>
+	</Style>
+	
+	<Style Selector="Border#tile.open">
+		<Setter Property="IsEnabled" Value="False"/>
+		<Setter Property="Background" Value="#f0f0f0"/>
+		<Setter Property="BoxShadow" Value="0 0 2 0 Black"/>
+
+		<Style Selector="^ ContentControl#PART_Content">
+			<Setter Property="ContentTemplate">
+				<DataTemplate>
+					<TextBlock FontWeight="2"
+							   FontSize="18"
+							   Foreground="{Binding $parent[ContentControl].Tag, Converter={x:Static helper:TileCountColorConverter.Instance}}"
+							   Text="{Binding $parent[ContentControl].Tag}"
+							   HorizontalAlignment="Center"
+							   VerticalAlignment="Center"/>
+				</DataTemplate>
+			</Setter>
+		</Style>
+		
+		<Style Selector="^.mine ContentControl#PART_Content">
+			<Setter Property="ContentTemplate">
+				<DataTemplate>
+					<Image Margin="4">
+						<DrawingImage Drawing="{StaticResource icon_bomb}"/>
+					</Image>
+				</DataTemplate>
+			</Setter>
+		</Style>
+	</Style>
+	
+	<Style Selector="Border#tile.exploded">
+		<Setter Property="Background" Value="OrangeRed"/>
+	</Style>
+	
+</Styles>

@@ -1,0 +1,32 @@
+﻿[
+  {
+    "Name": "阳光小筑",
+    "AvatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&crop=faces&fit=crop",
+    "LatestMessageTime": "2023-05-15T14:30:22",
+    "LatestMessageContent": "周末有空一起爬山吗？"
+  },
+  {
+    "Name": "星辰大海",
+    "AvatarUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&crop=faces&fit=crop",
+    "LatestMessageTime": "2023-05-16T09:15:47",
+    "LatestMessageContent": "方案我已经修改好了，请查收"
+  },
+  {
+    "Name": "清风徐来",
+    "AvatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&h=200&crop=faces&fit=crop",
+    "LatestMessageTime": "2023-05-16T11:22:03",
+    "LatestMessageContent": "你推荐的电影很好看！"
+  },
+  {
+    "Name": "咖啡不加糖",
+    "AvatarUrl": "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=200&h=200&crop=faces&fit=crop",
+    "LatestMessageTime": "2023-05-17T16:45:18",
+    "LatestMessageContent": "明天下午3点咖啡馆见？"
+  },
+  {
+    "Name": "旅行者一号",
+    "AvatarUrl": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&crop=faces&fit=crop",
+    "LatestMessageTime": "2023-05-18T08:05:33",
+    "LatestMessageContent": "旅行照片整理好了，分享给你"
+  }
+]

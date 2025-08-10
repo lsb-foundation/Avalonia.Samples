@@ -1,0 +1,124 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MineSweeper.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:model="using:MineSweeper.Models"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MineSweeper.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="MineSweeper"
+		MinWidth="{Binding Width, Mode=OneWay}"
+		MinHeight="{Binding Height, Mode=OneWay}"
+		Width="{Binding Width, Mode=OneWay}"
+		Height="{Binding Height, Mode=OneWay}">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+	<Window.DataTemplates>
+		<DataTemplate DataType="model:Tile">
+			<Border x:Name="tile"
+					Classes.open="{Binding !IsLocked}"
+					Classes.mark="{Binding IsMarked}"
+					Classes.mine="{Binding IsMine}"
+					Classes.question="{Binding IsMarkQuestion}"
+					Classes.exploded="{Binding IsExploded}"
+					Width="28" Height="28"
+					CornerRadius="5"
+					PointerPressed="Tile_PointerPressed">
+				<!--<Classes.bomb>
+					<MultiBinding Converter="{x:Static BoolConverters.And}">
+						<Binding Path="IsMine"/>
+						<Binding Path="IsLocked" Converter="{x:Static BoolConverters.Not}"/>
+					</MultiBinding>
+				</Classes.bomb>-->
+				<ContentControl x:Name="PART_Content"
+								Tag="{Binding MinesCount}"/>
+			</Border>
+		</DataTemplate>
+	</Window.DataTemplates>
+	
+	<Grid RowDefinitions="Auto,*,Auto">
+		<Menu>
+			<MenuItem Header="Game">
+				<MenuItem Header="New"
+						  Command="{Binding NewGameCommand}"/>
+				<MenuItem Header="Restart"
+						  Command="{Binding RestartCommand}"/>
+				<Separator />
+				<MenuItem Header="Solve"
+						  Command="{Binding SolveCommand}"/>
+			</MenuItem>
+			<MenuItem Header="Type">
+				<MenuItem Header="9x9, 10 mines"
+						  Command="{Binding GenerateGameFieldCommand}"
+						  CommandParameter="{x:Static model:GameType.Type9x9_10Mines}"/>
+				<MenuItem Header="9x9, 35 mines"
+						  Command="{Binding GenerateGameFieldCommand}"
+						  CommandParameter="{x:Static model:GameType.Type9x9_35Mines}"/>
+				<MenuItem Header="16x16, 40 mines"
+						  Command="{Binding GenerateGameFieldCommand}"
+						  CommandParameter="{x:Static model:GameType.Type16x16_40Mines}"/>
+				<MenuItem Header="16x16, 99 mines"
+						  Command="{Binding GenerateGameFieldCommand}"
+						  CommandParameter="{x:Static model:GameType.Type16x16_99Mines}"/>
+				<MenuItem Header="30x16, 99 mines"
+						  Command="{Binding GenerateGameFieldCommand}"
+						  CommandParameter="{x:Static model:GameType.Type30x16_99Mines}"/>
+				<MenuItem Header="30x16, 170 mines"
+						  Command="{Binding GenerateGameFieldCommand}"
+						  CommandParameter="{x:Static model:GameType.Type30x16_170Mines}"/>
+			</MenuItem>
+		</Menu>
+		
+		<ItemsControl x:Name="GameField"
+					  Grid.Row="1"
+					  BorderThickness="1"
+					  BorderBrush="#cccccc"
+					  CornerRadius="5"
+					  Padding="8"
+					  ItemsSource="{Binding GameField.Tiles}"
+					  Width="{Binding GameField.Width}"
+					  Height="{Binding GameField.Height}">
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<Canvas />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+
+			<ItemsControl.Styles>
+				<Style Selector="ItemsControl > ContentPresenter" x:DataType="model:Tile">
+					<Setter Property="Canvas.Left" Value="{Binding Location.X}"/>
+					<Setter Property="Canvas.Top" Value="{Binding Location.Y}"/>
+				</Style>
+			</ItemsControl.Styles>
+		</ItemsControl>
+		
+		<Panel Grid.Row="2" Height="50" Margin="30,5,30,10">
+			<TextBlock HorizontalAlignment="Left"
+					   VerticalAlignment="Center"
+					   FontSize="24"
+					   Text="{Binding GameField.TimeUsed}"/>
+			<TextBlock Text="{Binding GameField.Message}"
+					   FontSize="24"
+					   HorizontalAlignment="Center"
+					   VerticalAlignment="Center"/>
+			<StackPanel HorizontalAlignment="Right"
+						VerticalAlignment="Center"
+						Orientation="Horizontal">
+				<TextBlock Text="{Binding GameField.MarkedCount}"
+						   FontSize="24"/>
+				<TextBlock FontSize="24"
+						   Text="/"/>
+				<TextBlock Text="{Binding GameField.MinesCount}"
+						   FontSize="24"/>
+			</StackPanel>
+		</Panel>
+	</Grid>
+
+</Window>
